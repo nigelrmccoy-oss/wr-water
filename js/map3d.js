@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DATA } from '../data/facilities.js';
 import { STORAGE_ZONE } from '../data/network.js';
 import { loadAllTiles, ATTR as OSM_ATTR } from './scenery.js';
+import { loadModels, getModel, createModelInstance, getStorageNode } from './models.js';
 
 const LAT0 = 43.43, LON0 = -80.49;
 const KX = Math.cos(LAT0 * Math.PI / 180) * 1113.2, KZ = 1105.4; // 1 unit = 100 m
@@ -26,7 +27,7 @@ export class Map3D {
     this.legend = [];
     this.scRoads = new THREE.Group(); this.scBuild = new THREE.Group(); this.scWater = new THREE.Group(); this.scTowers = new THREE.Group();
     this.sceneryInfo = null;
-    await Promise.all([this.loadRivers(), this.loadMains(), this.loadZones(), this.loadFootprints()]);
+    await Promise.all([this.loadRivers(), this.loadMains(), this.loadZones(), this.loadFootprints(), loadModels()]);
     this.addSites();
     this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2();
     this.canvas.addEventListener('pointermove', e => this.hover(e));
