@@ -1,0 +1,38 @@
+name,type,lat,lon,coord_source,status,flow_m3d,source_url
+W3,extraction,,,,Replaced by W3R on 2016-08-08; original target 11.4 L/s (AMR),,https://www.engagewr.ca/download_file/9532/1770
+W3R,extraction,,,,Operating 2025 off-site CTS well (replaced W3). 2025 target 18.5 L/s. Uptime 82.5% including MA Trial shutdown 2025-06-27 to 2025-08-19.,1598.4,https://www.engagewr.ca/download_file/9532/1770
+W4,extraction,,,,Shut down 2017-11-16; AMR describes as stand-by off-site extraction well (former chlorobenzene removal in MU). Not pumped in 2025 operating list.,,https://www.engagewr.ca/download_file/9532/1770
+W5A,extraction,,,,Operating 2025 off-site CTS well. 2025 target 4.5 L/s. Treated in Bldg 44D/20A then ATS.,388.8,https://www.engagewr.ca/download_file/9532/1770
+W5B,extraction,,,,Operating 2025 off-site CTS well. 2025 target 4.2 L/s. Treated in Bldg 44D/20A then ATS.,362.9,https://www.engagewr.ca/download_file/9532/1770
+W6A,extraction,,,,Operating 2025 off-site CTS well. 2025 target 0.20 L/s.,17.28,https://www.engagewr.ca/download_file/9532/1770
+W6B,extraction,,,,Operating 2025 off-site CTS well. 2025 target 0.30 L/s.,25.92,https://www.engagewr.ca/download_file/9532/1770
+W7,extraction,,,,Not named as an operating or standby well in the 2025 AMR text. Status UNCERTAIN.,,https://www.engagewr.ca/download_file/9532/1770
+W8,extraction,,,,Operating 2025 off-site CTS well. 2025 target 0.05 L/s. Treated with W5/W6 train.,4.32,https://www.engagewr.ca/download_file/9532/1770
+W9,extraction,,,,Operating 2025 off-site CTS well. 2025 target 13.6 L/s. Treated in Bldg 44D then Trojan UV in Bldg 62; effluent to Shirt Factory Creek train. Uptime 53.6% in 2025 (down until 2025-03-13 plus MA Trial).,1175.0,https://www.engagewr.ca/download_file/9532/1770
+E7,municipal / extraction,,,,Former municipal supply well (south wellfield). Removed from drinking-water service after 1989 NDMA findings (see md). Since 1991 used for NDMA containment; only E7/E9 well operated in 2025 (pulse pumping). 2025 target 23.9 L/s; monthly average influent 6.2-25.5 L/s. C of A 4-0025-94-976 cap 2730 m3/d for the E7/E9 system.,2065.0,https://www.engagewr.ca/download_file/9532/1770
+E9,municipal / extraction,,,,Former municipal supply well (south wellfield). Standby to E7 in the 1991 E7/E9 UV/oxidation system. Not operated in 2025 (AMR: E7 was the only well operated).,,https://www.engagewr.ca/download_file/9532/1770
+E10,municipal,,,,"Designated Elmira Wellfield production well in Source Protection Assessment Report (s. 8.6.3, text 2025-07-29); screened ~45-53 m in Pre-Catfish Creek Aquifer (AFD1). Not a 2025 LANXESS extraction well. Tier 3 (2014): not pumping in 2008; allocated 2008/2031 average 0 m3/d; PTTW rate 6546 m3/d. Not used for Elmira drinking water today (town is on the IUS pipeline).",,https://www.sourcewater.ca/media/3chc0v0k/grspa_ar_ch19_waterlootier-3_v9.pdf
+PW1,extraction,,,,Former / standby on-site municipal-aquifer containment well (AMR schematic). Listed on 2025 PTTW proposal; max 426000 L/d (426 m3/d) if operated under that amendment.,,https://ero.ontario.ca/notice/025-0994
+PW3,extraction,,,,Former / standby on-site municipal-aquifer containment well (AMR schematic). PTTW proposed max 230000 L/d (230 m3/d).,,https://ero.ontario.ca/notice/025-0994
+PW4,extraction,,,,Operating 2025 on-site MU containment well. 2025 target average 2.9 L/s. Out of service 2025-01-16 to 2025-02-07; restarted at 3.2 L/s. Treated in on-Site CTS with UA CS flow.,250.6,https://www.engagewr.ca/download_file/9532/1770
+PW5,extraction,,,,Shut down December 2024 and replaced by PW6; AMR schematic labels PW5 as standby.,,https://www.engagewr.ca/download_file/9532/1770
+PW6,extraction,,,,Operating 2025 on-site MU containment well (replaced PW5 Dec 2024). 2025 target average 0.94 L/s. Treated in off-Site CTS for most of 2025.,81.2,https://www.engagewr.ca/download_file/9532/1770
+U+460,extraction,,,,Named on-site UA CS / PTTW source (2025 amendment). Proposed max 17280 L/d (17.28 m3/d). One of the UA CS wells; seven of eight UA CS wells operated in 2025.,17.28,https://ero.ontario.ca/notice/025-0994
+U+460T,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 27360 L/d (27.36 m3/d).,27.36,https://ero.ontario.ca/notice/025-0994
+U+500R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 27360 L/d (27.36 m3/d).,27.36,https://ero.ontario.ca/notice/025-0994
+U+540R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 17280 L/d (17.28 m3/d).,17.28,https://ero.ontario.ca/notice/025-0994
+U+560R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 27360 L/d (27.36 m3/d).,27.36,https://ero.ontario.ca/notice/025-0994
+LNAPL Sump,extraction,,,,Named on-site PTTW source for industrial remediation (LNAPL recovery). Proposed max 27360 L/d (27.36 m3/d).,27.36,https://ero.ontario.ca/notice/025-0994
+U+630/RPW8,extraction,,,,Named on-site UA CS / PTTW source (also historically a retention-pond well). Proposed max 48960 L/d (48.96 m3/d).,48.96,https://ero.ontario.ca/notice/025-0994
+U+655R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 17280 L/d (17.28 m3/d).,17.28,https://ero.ontario.ca/notice/025-0994
+U+685R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 21600 L/d (21.60 m3/d).,21.60,https://ero.ontario.ca/notice/025-0994
+U+710R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 103680 L/d (103.68 m3/d).,103.68,https://ero.ontario.ca/notice/025-0994
+U+735R,extraction,,,,Named on-site UA CS / PTTW source. Proposed max 33120 L/d (33.12 m3/d).,33.12,https://ero.ontario.ca/notice/025-0994
+Canagagigue Creek taking,extraction,,,,"PTTW industrial-remediation taking from the creek (not a well). Proposed max 326880 L/d (326.88 m3/d), 227 L/min, 24 h/d.",326.88,https://ero.ontario.ca/notice/025-0994
+On-Site CTS (GAC + Rayox UV/oxidation + ATS),treatment,,,,On-site treatment of UA CS + PW4 (and PW6 when routed here). 2025 average influent 3.2 L/s; ECA influent cap 5 L/s. GRS uptime 91.9%; ATS 99.9%. Combined site effluent cap 92.2 L/s (ECA 0831-BX6JGD). Discharge primarily SS+890 (GE) to Canagagigue Creek; secondary SFE to Shirt Factory Creek.,276.5,https://www.engagewr.ca/download_file/9532/1770
+Off-Site CTS - W3R train (Bldg 44C/45),treatment,,,,GAC then UV/oxidation for W3R. 2025 uptime 82.5%.,,https://www.engagewr.ca/download_file/9532/1770
+Off-Site CTS - W5/W6/W8/PW6 train (Bldg 44D/20A),treatment,,,,"GAC then UV/oxidation, then ATS (also treats Yara Canada extraction-system water). 2025 uptime 82.9%.",,https://www.engagewr.ca/download_file/9532/1770
+Off-Site CTS - W9 train (Bldg 44D/62),treatment,,,,GAC then Trojan UV/oxidation; combined with Shirt Factory Creek effluent. 2025 uptime 53.6%.,,https://www.engagewr.ca/download_file/9532/1770
+E7/E9 UV/oxidation plant,treatment,,,,Built and commissioned by Region of Waterloo in 1991. Two trains (A and B). Discharges to Landfill Creek (Municipal Drain No. 1) then Canagagigue Creek. C of A 4-0025-94-976: 2730 m3/d (31.6 L/s) and NDMA effluent 0.03 ug/L. 2025 uptime 83.9%.,2730,https://www.engagewr.ca/download_file/9532/1770
+SS+890 outfall (GE),treatment,,,,Primary treated-effluent discharge to Canagagigue Creek from the LANXESS CTS. 2025 toxicity tests: not acutely or chronically toxic.,,https://www.engagewr.ca/download_file/9532/1770
+Shirt Factory Creek outfall (SFE),treatment,,,,Secondary treated-effluent discharge (includes W9 train).,,https://www.engagewr.ca/download_file/9532/1770
