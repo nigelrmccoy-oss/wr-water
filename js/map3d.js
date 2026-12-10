@@ -4,6 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DATA } from '../data/facilities.js';
 import { STORAGE_ZONE } from '../data/network.js';
 import { loadAllTiles, ATTR as OSM_ATTR } from './scenery.js';
+import { buildWellHouse } from './models/well_house.js';
+import { buildWaterTreatmentPlant } from './models/water_treatment_plant.js';
+import { buildAsrSite } from './models/asr_site.js';
 
 const LAT0 = 43.43, LON0 = -80.49;
 const KX = Math.cos(LAT0 * Math.PI / 180) * 1113.2, KZ = 1105.4; // 1 unit = 100 m
@@ -117,14 +120,18 @@ export class Map3D {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false, transparent: true }));
     sp.scale.set(w / 9, 34 / 9, 1); sp.position.set(x, y, z); sp.renderOrder = 10; this.scene.add(sp); return sp;
   }
+  fitModel(obj, w, d) {
+    const b = new THREE.Box3().setFromObject(obj); const sz = b.getSize(new THREE.Vector3()); const k = Math.min(w / sz.x, d / sz.z); obj.scale.setScalar(k); obj.position.y = -b.min.y * k;
+  }
   addSites() {
-    const mat = c => new THREE.MeshLambertMaterial({ color: c });
     for (const s of DATA.sites) {
-      const [x, z] = proj(s.lat, s.lon); let m;
-      if (s.kind === 'surface') { m = new THREE.Mesh(new THREE.BoxGeometry(9, 3, 7), mat('#5d7f99')); m.position.set(x, 1.5, z); }
-      else if (s.kind === 'wtp') { m = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.4, 3.5), mat('#6d8a74')); m.position.set(x, 1.2, z); }
-      else if (s.kind === 'asr') { m = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.5, 6), mat('#7a7a9a')); m.position.set(x, 0.75, z); }
-      else { m = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 2.2, 6), mat('#8a8f74')); m.position.set(x, 1.1, z); const roof = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.2, 6), mat('#4b4f45')); roof.position.y = 1.7; m.add(roof); }
+      const [x, z] = proj(s.lat, s.lon); const m = new THREE.Group(); m.position.set(x, 0, z);
+      let model;
+      if (s.kind === 'surface') { model = buildWaterTreatmentPlant(); this.fitModel(model, 9, 7); }
+      else if (s.kind === 'wtp') { model = buildWellHouse(); this.fitModel(model, 4.5, 3.5); }
+      else if (s.kind === 'asr') { model = buildAsrSite(); this.fitModel(model, 1.4, 1.4); }
+      else { model = buildWellHouse(); this.fitModel(model, 2.6, 2.6); }
+      m.add(model);
       m.userData = { site: s.id, name: s.name, est: s.locQuality !== 'real' };
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), new THREE.MeshBasicMaterial({ color: '#7b8794' })); beacon.position.y = (s.kind === 'surface' ? 3.2 : 2.6) + 0.5; m.add(beacon); m.userData.beacon = beacon;
       this.scene.add(m); this.markers.push(m);

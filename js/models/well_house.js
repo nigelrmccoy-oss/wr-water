@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+
 /** @returns {THREE.Group} */
 export function buildWellHouse() {
   const group = new THREE.Group();
