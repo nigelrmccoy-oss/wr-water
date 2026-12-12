@@ -164,7 +164,29 @@ export class Map3D {
       else if (t.type === 'intake') { m = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3, 4), mat('#2f8fd8')); m.position.y = 1.5; }
       else if (t.type === 'recharge') { m = new THREE.Mesh(new THREE.BoxGeometry(4, 0.4, 4), mat('#3a6f8f')); m.position.y = 0.2; }
       else { m = new THREE.Mesh(new THREE.CylinderGeometry(Math.min(4, 1.2 + Math.sqrt(t.volM3) / 100), Math.min(4, 1.2 + Math.sqrt(t.volM3) / 100), 1, 16), mat('#4f6d86')); m.position.y = 0.5; }
-      m.position.x = x; m.position.z = z; m.userData = { storage: t.id, name: `${t.name} (${t.volM3 ? t.volM3.toLocaleString() + ' m³' + (t.volEst ? ' est' : '') : ''})`, zone: STORAGE_ZONE[t.id] || t.zone };
+      m.position.x = x; m.position.z = z;
+
+      // Load the new model and add it to the same parent
+      let newModel;
+      if (t.type === 'reservoir') {
+        newModel = await loadModel('reservoir');
+      } else if (t.type === 'water_tower' && t.elevated_tank) {
+        newModel = await loadModel('elevated_tank');
+      } else if (t.type === 'water_tower' && t.standpipe) {
+        newModel = await loadModel('standpipe');
+      }
+
+      // If model loaded successfully, add it and hide the old mesh
+      if (newModel) {
+        const box = new THREE.Box3().setFromObject(m);
+        const size = box.getSize(new THREE.Vector3());
+        fitToBox(newModel, size.x, size.z);
+        newModel.position.copy(m.position);
+        m.add(newModel);
+        m.visible = false;
+      }
+
+      m.userData = { storage: t.id, name: `${t.name} (${t.volM3 ? t.volM3.toLocaleString() + ' m³' + (t.volEst ? ' est' : '') : ''})`, zone: STORAGE_ZONE[t.id] || t.zone };
       this.scene.add(m); this.markers.push(m);
     }
     this.legend.push(['#9fe8b8', 'Site label green = location from Kitchener GIS / OSM; white = approximate']);
