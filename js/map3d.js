@@ -7,6 +7,7 @@ import { loadAllTiles, ATTR as OSM_ATTR } from './scenery.js';
 import { buildWellHouse } from './models/well_house.js';
 import { buildWaterTreatmentPlant } from './models/water_treatment_plant.js';
 import { buildAsrSite } from './models/asr_site.js';
+import { loadModel, cloneModel, fitToBox } from './models.js';
 
 const LAT0 = 43.43, LON0 = -80.49;
 const KX = Math.cos(LAT0 * Math.PI / 180) * 1113.2, KZ = 1105.4; // 1 unit = 100 m
@@ -30,7 +31,7 @@ export class Map3D {
     this.scRoads = new THREE.Group(); this.scBuild = new THREE.Group(); this.scWater = new THREE.Group(); this.scTowers = new THREE.Group();
     this.sceneryInfo = null;
     await Promise.all([this.loadRivers(), this.loadMains(), this.loadZones(), this.loadFootprints()]);
-    this.addSites();
+    await this.addSites();
     this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2();
     this.canvas.addEventListener('pointermove', e => this.hover(e));
     this.canvas.addEventListener('click', e => this.click(e));
@@ -123,7 +124,7 @@ export class Map3D {
   fitModel(obj, w, d) {
     const b = new THREE.Box3().setFromObject(obj); const sz = b.getSize(new THREE.Vector3()); const k = Math.min(w / sz.x, d / sz.z); obj.scale.setScalar(k); obj.position.y = -b.min.y * k;
   }
-  addSites() {
+  async addSites() {
     for (const s of DATA.sites) {
       const [x, z] = proj(s.lat, s.lon); const m = new THREE.Group(); m.position.set(x, 0, z);
       let model;
@@ -131,7 +132,27 @@ export class Map3D {
       else if (s.kind === 'wtp') { model = buildWellHouse(); this.fitModel(model, 4.5, 3.5); }
       else if (s.kind === 'asr') { model = buildAsrSite(); this.fitModel(model, 1.4, 1.4); }
       else { model = buildWellHouse(); this.fitModel(model, 2.6, 2.6); }
-      m.add(model);
+
+      // Load the new model and add it to the same parent
+      let newModel;
+      if (s.kind === 'surface') {
+        newModel = await loadModel('water_treatment_plant');
+      } else if (s.kind === 'wtp' || s.kind === 'well') {
+        newModel = await loadModel('well_house');
+      } else if (s.kind === 'asr') {
+        newModel = await loadModel('asr_site');
+      }
+
+      // If model loaded successfully, add it and hide the old mesh
+      if (newModel) {
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        fitToBox(newModel, size.x, size.z);
+        newModel.position.copy(model.position);
+        m.add(newModel);
+        model.visible = false;
+      }
+
       m.userData = { site: s.id, name: s.name, est: s.locQuality !== 'real' };
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), new THREE.MeshBasicMaterial({ color: '#7b8794' })); beacon.position.y = (s.kind === 'surface' ? 3.2 : 2.6) + 0.5; m.add(beacon); m.userData.beacon = beacon;
       this.scene.add(m); this.markers.push(m);
