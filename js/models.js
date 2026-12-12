@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { buildWellHouse } from './models/well_house.js';
+import { buildWaterTreatmentPlant } from './models/water_treatment_plant.js';
+import { buildAsrSite } from './models/asr_site.js';
 
 const modelCache = new Map();
 
@@ -8,6 +11,24 @@ export function loadModel(name) {
         return modelCache.get(name);
     }
 
+    // Handle code-built models
+    if (name === 'well_house') {
+        const promise = Promise.resolve(buildWellHouse());
+        modelCache.set(name, promise);
+        return promise;
+    }
+    if (name === 'water_treatment_plant') {
+        const promise = Promise.resolve(buildWaterTreatmentPlant());
+        modelCache.set(name, promise);
+        return promise;
+    }
+    if (name === 'asr_site') {
+        const promise = Promise.resolve(buildAsrSite());
+        modelCache.set(name, promise);
+        return promise;
+    }
+
+    // Handle GLB models
     const loader = new GLTFLoader();
     const promise = loader.load(`data/models/${name}.glb`)
         .then((gltf) => {
