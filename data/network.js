@@ -62,7 +62,8 @@ export const IUS_ZONES = [
   { id: 'CAM3', name: 'Cam 3 (Blair Rd)', muni: 'Cambridge', weight: 42, weightSrc: W, hgl: 345, hglSt: 'est', hglNote: 'not published', closed: true, storageM3: 800, storageName: 'closed zone', storageSt: 'est' },
   // ---- Woolwich (IUS-fed)
   { id: 'ELM', name: 'Elmira (+Elmira East)', muni: 'Woolwich', weight: 40, weightSrc: W + ' – Elmira 31 + Elmira East 9', hgl: 422, hglSt: 'real', hglNote: 'Elmira target HGL 422 m feeding Elmira West ET; Elmira East 398.5 m via 4 PRVs (WSDOMP §6.2.1)',
-    storageM3: 3800, storageName: 'Elmira West ET + Howard tank (volumes not published)', storageSt: 'est' },
+    storageM3: 3800, storageName: 'Elmira West ET + Howard tank (volumes not published)', storageSt: 'est',
+    note: 'Elmira is fed from Waterloo zone Wat 4 via the St. Jacobs reservoir and pump station, then the Howard Avenue tank, then Elmira West elevated tank (feed chain). The Elmira south wellfield (E7, E9) was taken out of drinking-water service after NDMA was found in 1989 (LANXESS/Uniroyal site contamination); since 1991 E7/E9 are containment/pump-and-treat wells only, not drinking supply. E10 is the designated production well but is not pumping to distribution.' },
   { id: 'STJ', name: 'St. Jacobs (+Market)', muni: 'Woolwich', weight: 8, weightSrc: W + ' – St Jacobs 6 + Market 2', hgl: 385, hglSt: 'real', hglNote: 'St Jacobs PRV target raised 380 → 385 m (WSDOMP §6.2.2)', storageM3: 2000, storageName: 'St. Jacobs reservoir (volume not published)', storageSt: 'est' },
   { id: 'BRE', name: 'Breslau (North + South)', muni: 'Woolwich', weight: 20, weightSrc: W + ' – Breslau N 9 + S 11', hgl: 381, hglSt: 'real', hglNote: 'Breslau North target 381 m; Breslau South joins the 365 m consolidated zone (WSDOMP §6.2.3, §3.2.6)', closed: true, storageM3: 300, storageName: 'closed zone (fed from Kit 4)', storageSt: 'est' },
 ];
@@ -97,8 +98,10 @@ export const LINKS = [
   { id: 'Z7PS', name: 'Zone 7 PS (Erb St → Wat 7/St. Agatha)', kind: 'PS', from: 'WAT5', to: 'WAT7', nP: 2, cap: 12, sp: 75, headM: 50, src: SRC.WATWDMP },
   { id: 'CV67', name: 'Wat 6 → Wat 7 check valve (emergency)', kind: 'CV', from: 'KIT6', to: 'WAT7', cap: 12, sp: 30, src: SRC.WATWDMP },
   { id: 'HAWK', name: 'Hawkswood/Falconridge PRVs (Wat 4 → Kit 4A)', kind: 'PRV', from: 'WAT4', to: 'KIT4A', cap: 20, sp: 75, src: SRC.WATWDMP },
-  { id: 'STJM', name: 'Wat 4 → St. Jacobs reservoir (transmission main)', kind: 'MTV', from: 'WAT4', to: 'STJ', cap: 90, sp: 75, src: SRC.WATWDMP },
-  { id: 'STJPS', name: 'St. Jacobs PS (→ Elmira)', kind: 'PS', from: 'STJ', to: 'ELM', nP: 2, cap: 85, sp: 72, headM: 45, src: SRC.WSDOMP15 },
+  { id: 'STJM', name: 'Wat 4 → St. Jacobs reservoir (transmission main)', kind: 'MTV', from: 'WAT4', to: 'STJ', cap: 90, sp: 75, src: SRC.WATWDMP,
+    note: 'The main length, diameter and capital cost are UNCERTAIN (not published); the chain Wat 4 → St. Jacobs Res/PS → Howard Ave tank → Elmira West ET.' },
+  { id: 'STJPS', name: 'St. Jacobs PS (→ Elmira)', kind: 'PS', from: 'STJ', to: 'ELM', nP: 2, cap: 85, sp: 72, headM: 45, src: SRC.WSDOMP15,
+    note: 'The main length, diameter and capital cost are UNCERTAIN (not published); the chain Wat 4 → St. Jacobs Res/PS → Howard Ave tank → Elmira West ET.' },
   { id: 'BRGPRV', name: 'Bridgeport PRV', kind: 'PRV', from: 'WAT4', to: 'BRG', cap: 25, sp: 75, src: SRC.WSDOMP15, note: 'Feed direction ESTIMATED from WSDOMP Fig. 1-1 labels.' },
   { id: 'BRES', name: 'Kit 4 → Breslau (North–South CV)', kind: 'MTV', from: 'KIT4', to: 'BRE', cap: 45, sp: 75, src: SRC.WSDOMP15 },
   { id: 'BLEAMS', name: 'Bleams Rd PRV (Kit 5 → Kit 4)', kind: 'PRV', from: 'KIT5', to: 'KIT4', cap: 100, sp: 30, src: SRC.WSDOMP15, note: 'Labelled "Bleams Rd PRV (Kit 5 to Kit 4)" on WSDOMP Fig. 1-1; opens on low Kit 4 (setpoint est).' },
