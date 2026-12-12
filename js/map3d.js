@@ -8,6 +8,9 @@ import { buildWellHouse } from './models/well_house.js';
 import { buildWaterTreatmentPlant } from './models/water_treatment_plant.js';
 import { buildAsrSite } from './models/asr_site.js';
 import { loadModel, cloneModel, fitToBox } from './models.js';
+import { buildWellHouse } from './models/well_house.js';
+import { buildWaterTreatmentPlant } from './models/water_treatment_plant.js';
+import { buildAsrSite } from './models/asr_site.js';
 
 const LAT0 = 43.43, LON0 = -80.49;
 const KX = Math.cos(LAT0 * Math.PI / 180) * 1113.2, KZ = 1105.4; // 1 unit = 100 m
@@ -136,11 +139,11 @@ export class Map3D {
       // Load the new model and add it to the same parent
       let newModel;
       if (s.kind === 'surface') {
-        newModel = await loadModel('water_treatment_plant');
+        newModel = buildWaterTreatmentPlant();
       } else if (s.kind === 'wtp' || s.kind === 'well') {
-        newModel = await loadModel('well_house');
+        newModel = buildWellHouse();
       } else if (s.kind === 'asr') {
-        newModel = await loadModel('asr_site');
+        newModel = buildAsrSite();
       }
 
       // If model loaded successfully, add it and hide the old mesh
